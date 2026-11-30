@@ -11,6 +11,7 @@ logs/
 __pycache__/
 *.py[oc]
 .venv/
+uv.lock
 model_stub.py
 model_stub.pyi
 
