@@ -1,0 +1,17 @@
+# AIMMS: backups, logs and packaged apps
+Backup/
+backup/
+log/
+logs/
+*.log
+*.aimmspack
+
+# Python
+__pycache__/
+*.py[oc]
+.venv/
+model_stub.py
+model_stub.pyi
+
+# Local SMTP credentials (copy envvars.example.bat to envvars.bat)
+envvars.bat
