@@ -5,6 +5,7 @@ log/
 logs/
 *.log
 *.aimmspack
+*.zip
 
 # Python
 __pycache__/
