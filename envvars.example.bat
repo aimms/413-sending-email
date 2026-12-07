@@ -6,5 +6,5 @@ set SMTP_PORT=587
 set SMTP_USER=<your API key>
 set SMTP_PASSWORD=<your secret key>
 
-rem Start AIMMS from this window, so it sees the variables above.
-start "" "%~dp0AIMMS project\413_sending_email\413_sending_email.aimms"
+rem Start aimms from this window, so it sees the variables above.
+start "" "%~dp0AIMMS-project\413_sending_email\413_sending_email.aimms"
