@@ -1,0 +1,87 @@
+{
+  "version": "4.67.0",
+  "application": {
+    "aimms.widget.type": {
+      "literal": "application"
+    },
+    "browser.language": {
+      "aimms": {
+        "contents": [
+          "webui::ClientBrowserLanguage"
+        ]
+      }
+    },
+    "browser.name": {
+      "aimms": {
+        "contents": [
+          "webui::ClientBrowserName"
+        ]
+      }
+    },
+    "browser.timezone": {
+      "aimms": {
+        "contents": [
+          "webui::BrowserTimeZone"
+        ]
+      }
+    },
+    "ignoredst": {
+      "aimms": {
+        "contents": [
+          "webui::IgnoreDST"
+        ]
+      }
+    },
+    "theme.classic": {
+      "literal": "NOT_ALLOWED"
+    },
+    "timezone": {
+      "aimms": {
+        "contents": [
+          "webui::DisplayTimeZone"
+        ]
+      }
+    }
+  },
+  "pages/home": {
+    "bindings": {
+      "literal": [
+        {
+          "widgetUri": "button_sendemail",
+          "gridArea": "area-a",
+          "dndId": "Unassigned widgetsbutton_sendemail"
+        }
+      ]
+    },
+    "widgets": {
+      "literal": [
+        {
+          "uri": "button_sendemail",
+          "layoutInfo": {
+            "width": "2",
+            "height": "1"
+          }
+        }
+      ]
+    }
+  },
+  "widgets/button_sendemail": {
+    "action.procedure": {
+      "aimms": {
+        "run": "pr_test_sendEmail"
+      }
+    },
+    "action.type": {
+      "literal": "procedure"
+    },
+    "aimms.widget.type": {
+      "literal": "button"
+    },
+    "name": {
+      "literal": "button_sendemail"
+    },
+    "title": {
+      "literal": "button_sendemail"
+    }
+  }
+}

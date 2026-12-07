@@ -1,0 +1,79 @@
+## ams_version=1.0
+
+Model Main_413_sending_email {
+	Section Quantities_and_Units {
+		Comment: {
+			"This section contains all the units and quantities that are added automatically by AIMMS.
+			It is recommended to declare all your quantities here."
+		}
+		Quantity SI_Time_Duration {
+			BaseUnit: s;
+			Conversions: minute->s : #-># * 60;
+			Comment: "Expresses the value for the duration of periods.";
+		}
+	}
+	Section App_Start_Stop {
+		Procedure MainInitialization {
+			Body: {
+				ProfilerStart();
+			}
+			Comment: "Add initialization statements here that do NOT require any library being initialized already.";
+		}
+		Procedure PostMainInitialization {
+			Comment: {
+				"Add initialization statements here that require that the libraries are already initialized properly,
+				or add statements that require the Data Management module to be initialized."
+			}
+		}
+		Procedure pr_startup {
+			Body: {
+				py::run_python_script("PythonScripts/send_email.py");
+			}
+		}
+		Procedure PreMainTermination {
+			Body: {
+				return 1;
+			}
+			Comment: {
+				"Add termination statements here that require all libraries to be still alive.
+				Return 1 if you allow the termination sequence to continue.
+				Return 0 if you want to cancel the termination sequence."
+			}
+		}
+		Procedure MainTermination {
+			Body: {
+				return 1;
+			}
+			Comment: {
+				"Add termination statements here that do not require all libraries to be still alive.
+				Return 1 to allow the termination sequence to continue.
+				Return 0 if you want to cancel the termination sequence.
+				It is recommended to only use the procedure PreMainTermination to cancel the termination sequence and let this procedure always return 1."
+			}
+		}
+	}
+	Procedure MainExecution;
+	Section send_an_email {
+		StringParameter sp_mailFrom;
+		StringParameter sp_mailTo;
+		StringParameter sp_mailSubject;
+		StringParameter sp_mailBodyHtml;
+		StringParameter sp_mailAttachment;
+		StringParameter sp_mailStatus;
+		Procedure pr_test_sendEmail {
+			Body: {
+				sp_mailFrom       := "sender@example.com";
+				sp_mailTo         := "recipient@example.com";
+				sp_mailSubject    := "connection test";
+				sp_mailBodyHtml   := "<p>Whatever.</p>";
+				sp_mailAttachment := "" ; ! "Output/plan.xlsx";   ! leave empty for no attachment
+				
+				py::run_python_statement("send_email()");
+				
+				if sp_mailStatus <> "OK" then
+				    raise error "Sending the email failed: " + sp_mailStatus;
+				endif;
+			}
+		}
+	}
+}
